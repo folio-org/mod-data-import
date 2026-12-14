@@ -33,7 +33,7 @@ import java.util.UUID;
 import lombok.SneakyThrows;
 import org.apache.commons.io.FileUtils;
 import org.apache.commons.lang3.StringUtils;
-import org.apache.http.HttpStatus;
+import org.folio.HttpStatus;
 import org.folio.okapi.common.XOkapiHeaders;
 import org.folio.rest.jaxrs.model.FileDefinition;
 import org.folio.rest.jaxrs.model.InitJobExecutionsRsDto;
@@ -423,7 +423,7 @@ class UploadDefinitionRestTest extends AbstractRestTest {
   void shouldReturn422_whenUploadDefinitionHasValidationErrors() {
     postRequest(DEFINITION_PATH, UPLOAD_DEF_5)
       .log().all()
-      .statusCode(HttpStatus.SC_UNPROCESSABLE_ENTITY)
+      .statusCode(HttpStatus.SC_UNPROCESSABLE_CONTENT)
       .body("total_records", is(2));
   }
 
@@ -549,7 +549,7 @@ class UploadDefinitionRestTest extends AbstractRestTest {
   void shouldReturn422_whenProcessingFilesWithEmptyBody() {
     postRequest(DEFINITION_PATH + "/" + UUID.randomUUID() + PROCESS_FILE_IMPORT_PATH, "{}")
       .log().all()
-      .statusCode(HttpStatus.SC_UNPROCESSABLE_ENTITY);
+      .statusCode(HttpStatus.SC_UNPROCESSABLE_CONTENT);
   }
 
   @DisplayName("should add file definition to upload definition successfully")
@@ -687,13 +687,13 @@ class UploadDefinitionRestTest extends AbstractRestTest {
       .statusCode(HttpStatus.SC_OK).body("totalRecords", is(13));
 
     postRequest(DEFINITION_PATH, UPLOAD_DEF_6).log().all()
-      .statusCode(HttpStatus.SC_UNPROCESSABLE_ENTITY)
+      .statusCode(HttpStatus.SC_UNPROCESSABLE_CONTENT)
       .body("errors[0].message", is("validation.uploadDefinition.fileExtension.blocked"))
       .body("errors[0].code", is(UPLOAD_DEF_6.getFileDefinitions().getFirst().getName()))
       .body("total_records", is(1));
 
     postRequest(DEFINITION_PATH, UPLOAD_DEF_7).log().all()
-      .statusCode(HttpStatus.SC_UNPROCESSABLE_ENTITY)
+      .statusCode(HttpStatus.SC_UNPROCESSABLE_CONTENT)
       .body("total_records", is(2));
   }
 

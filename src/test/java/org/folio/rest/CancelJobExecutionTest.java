@@ -15,7 +15,7 @@ import io.vertx.core.Future;
 import io.vertx.core.json.JsonObject;
 import java.util.Arrays;
 import java.util.Date;
-import org.apache.http.HttpStatus;
+import org.folio.HttpStatus;
 import org.folio.dao.DataImportQueueItemDao;
 import org.folio.dao.DataImportQueueItemDaoImpl;
 import org.folio.dao.util.PostgresClientFactory;

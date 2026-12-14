@@ -13,7 +13,7 @@ import java.util.Arrays;
 import java.util.Collections;
 import java.util.List;
 import java.util.UUID;
-import org.apache.http.HttpStatus;
+import org.folio.HttpStatus;
 import org.folio.rest.jaxrs.model.DataType;
 import org.folio.rest.jaxrs.model.FileExtension;
 import org.folio.support.AbstractRestTest;
@@ -91,7 +91,7 @@ class FileExtensionRestTest extends AbstractRestTest {
   @Test
   void shouldReturn422_whenNoExtensionInBody() {
     postRequest(FILE_EXTENSION_PATH, new JsonObject().toString())
-      .statusCode(HttpStatus.SC_UNPROCESSABLE_ENTITY);
+      .statusCode(HttpStatus.SC_UNPROCESSABLE_CONTENT);
   }
 
   @DisplayName("should return 422 when an invalid field is present in request body")
@@ -100,7 +100,7 @@ class FileExtensionRestTest extends AbstractRestTest {
     JsonObject fileExtension = JsonObject.mapFrom(FILE_EXTENSION_1).put("invalidField", "value");
 
     postRequest(FILE_EXTENSION_PATH, fileExtension.encode())
-      .statusCode(HttpStatus.SC_UNPROCESSABLE_ENTITY);
+      .statusCode(HttpStatus.SC_UNPROCESSABLE_CONTENT);
   }
 
   @DisplayName("should create file extension when valid body is provided")
@@ -117,7 +117,7 @@ class FileExtensionRestTest extends AbstractRestTest {
   @Test
   void shouldReturn422OnPut_whenNoExtensionInBody() {
     putRequest(FILE_EXTENSION_PATH + "/" + UUID.randomUUID(), new JsonObject().toString())
-      .statusCode(HttpStatus.SC_UNPROCESSABLE_ENTITY);
+      .statusCode(HttpStatus.SC_UNPROCESSABLE_CONTENT);
   }
 
   @DisplayName("should return 422 on PUT when invalid field is present")
@@ -126,7 +126,7 @@ class FileExtensionRestTest extends AbstractRestTest {
     JsonObject invalidFileExtension = JsonObject.mapFrom(FILE_EXTENSION_1).put("invalidField", "value");
 
     putRequest(FILE_EXTENSION_PATH + "/" + UUID.randomUUID(), invalidFileExtension.encode())
-      .statusCode(HttpStatus.SC_UNPROCESSABLE_ENTITY);
+      .statusCode(HttpStatus.SC_UNPROCESSABLE_CONTENT);
   }
 
   @DisplayName("should return 404 on PUT when file extension does not exist")
@@ -207,7 +207,7 @@ class FileExtensionRestTest extends AbstractRestTest {
     putRequest(FILE_EXTENSION_PATH + "/" + fileExtension.getId(),
       fileExtension.withExtension(FILE_EXTENSION_6.getExtension()).withMetadata(null))
       .log().all()
-      .statusCode(HttpStatus.SC_UNPROCESSABLE_ENTITY)
+      .statusCode(HttpStatus.SC_UNPROCESSABLE_CONTENT)
       .body("errors[0].message", is("File extension .varc already exists"));
   }
 
@@ -221,11 +221,11 @@ class FileExtensionRestTest extends AbstractRestTest {
       .body("importBlocked", is(FILE_EXTENSION_1.getImportBlocked()));
 
     postRequest(FILE_EXTENSION_PATH, FILE_EXTENSION_4)
-      .statusCode(HttpStatus.SC_UNPROCESSABLE_ENTITY)
+      .statusCode(HttpStatus.SC_UNPROCESSABLE_CONTENT)
       .body("errors[0].message", is("File extension .marc already exists"));
 
     postRequest(FILE_EXTENSION_PATH, FILE_EXTENSION_4.withExtension(" " + FILE_EXTENSION_4.getExtension() + " "))
-      .statusCode(HttpStatus.SC_UNPROCESSABLE_ENTITY)
+      .statusCode(HttpStatus.SC_UNPROCESSABLE_CONTENT)
       .body("errors[0].message", is("File extension  .marc  is not a valid format"));
   }
 
@@ -246,7 +246,7 @@ class FileExtensionRestTest extends AbstractRestTest {
   void shouldReturn422_whenSavingInvalidExtension() {
     postRequest(FILE_EXTENSION_PATH, FILE_EXTENSION_5)
       .log().all()
-      .statusCode(HttpStatus.SC_UNPROCESSABLE_ENTITY)
+      .statusCode(HttpStatus.SC_UNPROCESSABLE_CONTENT)
       .body("errors[0].message", is("File extension ma rc is not a valid format"));
   }
 }

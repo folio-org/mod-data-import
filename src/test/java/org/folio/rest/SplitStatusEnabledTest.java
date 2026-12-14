@@ -2,7 +2,7 @@ package org.folio.rest;
 
 import static org.hamcrest.Matchers.is;
 
-import org.apache.http.HttpStatus;
+import org.folio.HttpStatus;
 import org.folio.support.AbstractRestTest;
 import org.junit.jupiter.api.AfterAll;
 import org.junit.jupiter.api.DisplayName;

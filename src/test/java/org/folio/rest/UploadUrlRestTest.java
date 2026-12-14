@@ -10,7 +10,7 @@ import static org.hamcrest.Matchers.matchesRegex;
 import static org.hamcrest.Matchers.notNullValue;
 
 import java.util.Map;
-import org.apache.http.HttpStatus;
+import org.folio.HttpStatus;
 import org.folio.support.AbstractRestTest;
 import org.junit.jupiter.api.DisplayName;
 import org.junit.jupiter.api.Test;

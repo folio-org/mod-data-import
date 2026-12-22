@@ -10,7 +10,7 @@
 * Description ([ISSUE](https://folio-org.atlassian.net/browse/ISSUE))
 
 ### Bug fixes
-* Description ([ISSUE](https://folio-org.atlassian.net/browse/ISSUE))
+* Fix EDIFACT invoice import failing for files with more than 10 invoices when UNB has optional elements ([MODDATAIMP-1342](https://folio-org.atlassian.net/browse/MODDATAIMP-1342))
 
 ### Tech Dept
 * Migrate to Junit6 ([MODDATAIMP-1317](https://folio-org.atlassian.net/browse/MODDATAIMP-1317))
